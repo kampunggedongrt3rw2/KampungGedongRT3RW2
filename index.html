@@ -1,18 +1,123 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="id">
 <head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover"/>
+  <meta name="theme-color" content="#ffffff" />
+  <title>Sistem Administrasi Warga</title>
 
-	<meta charset="utf-8">
-	<meta name="viewport" content="width=device-width, initial-scale=1.0" />
-	
-	<title>Sitem Administrasi Warga</title>
-	
-	<link rel="stylesheet" href="assets/styles/main.css">
-	
+  <style>
+    /*
+      GitHub Pages wrapper untuk Aplikasi RT.
+
+      Prinsip:
+      - halaman induk tetap dapat melakukan vertical scroll/overscroll;
+      - html/body TIDAK dikunci dengan overflow:hidden;
+      - aplikasi GAS tetap ditampilkan melalui iframe;
+      - tidak mengubah kode aplikasi GAS.
+    */
+
+    html {
+      margin: 0;
+      padding: 0;
+      width: 100%;
+      min-height: 100%;
+      background: #fff;
+
+      overflow-x: hidden;
+      overflow-y: auto;
+
+      overscroll-behavior-y: auto;
+      -webkit-overflow-scrolling: touch;
+    }
+
+    body {
+      margin: 0;
+      padding: 0;
+      width: 100%;
+      min-height: 100%;
+      background: #fff;
+
+      overflow-x: hidden;
+      overflow-y: auto;
+
+      overscroll-behavior-y: auto;
+      -webkit-overflow-scrolling: touch;
+    }
+
+    .iframe-container {
+      width: 100%;
+      min-height: 100svh;
+      height: 100svh;
+
+      /*
+        Jangan gunakan overflow:hidden.
+        Halaman induk harus tetap memungkinkan
+        gesture scroll/pull-to-refresh browser HP.
+      */
+      overflow: visible;
+
+      background: #fff;
+    }
+
+    iframe {
+      display: block;
+
+      width: 100%;
+      height: 100svh;
+      min-height: 100svh;
+
+      border: none;
+      margin: 0;
+      padding: 0;
+
+      background: #fff;
+    }
+
+    /*
+      Browser yang mendukung dynamic viewport.
+      Ini membantu ketika address bar browser HP
+      berubah saat scrolling.
+    */
+    @supports (height: 100dvh) {
+      .iframe-container,
+      iframe {
+        height: 100dvh;
+        min-height: 100dvh;
+      }
+    }
+
+    /*
+      Safe-area untuk perangkat dengan notch /
+      home indicator.
+    */
+    @media (max-width: 767px) {
+      .iframe-container {
+        min-height: calc(100dvh + env(safe-area-inset-bottom));
+      }
+
+      iframe {
+        min-height: calc(100dvh + env(safe-area-inset-bottom));
+      }
+    }
+  </style>
 </head>
+
 <body>
 
-	<script src="https://script.google.com/macros/s/AKfycbycJbAF40ZWFzWJSzq4JD1-VgVi4G_WGdd6HZtcIF7XZ2b8LyTND6nluIhBXcevv1XNyg/exec"></script>
+  <div class="iframe-container">
+
+    <iframe
+      id="app"
+      src="https://script.google.com/macros/s/AKfycbxbBu3lr45UBpxkjGc9C4otiuqfpm8rkf2uzmkYDiu6jEKzgPNCDm6xXweNZgW_hz_udw/exec"
+      scrolling="yes"
+      allowfullscreen="true"
+      webkitallowfullscreen="true"
+      mozallowfullscreen="true"
+      allow="fullscreen; camera; microphone; display-capture; geolocation;">
+    </iframe>
+
+  </div>
 
 </body>
 </html>
