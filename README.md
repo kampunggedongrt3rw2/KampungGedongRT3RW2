@@ -11,7 +11,7 @@ Aplikasi ini dikembangkan untuk mendukung pengelolaan administrasi warga secara 
 
 **Website:**
 
-https://kampunggedongrt3rw2.github.io/RT3RW2KampungGedong/
+https://kampunggedongrt3rw2.github.io/KampungGedongRT3RW2/
 
 Aplikasi dapat diakses melalui browser pada:
 
